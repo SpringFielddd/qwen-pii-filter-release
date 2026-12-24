@@ -1,0 +1,173 @@
+.github/workflows/tests.yml
+  s_3b8341f51ae8af::t_3985dc9a4e76be 1-27
+.gitignore
+  s_3b8341f51ae8af::t_6af7a95c57d6e5 1-46
+FINANCIAL_PII_RESULTS.md
+  s_3b8341f51ae8af::t_85bc65404d68e5 1-399
+MEDICAL_PII_RESULTS.md
+  s_3b8341f51ae8af::t_72600a44ffb87c 1-310
+PROJECT_RESULTS_SUMMARY.md
+  s_3b8341f51ae8af::t_35dc6f7055b570 1-869
+README.md
+  s_3b8341f51ae8af::t_804db262cf40ce 1-121
+configs/pii_classifier.yaml
+  s_3b8341f51ae8af::t_d5218e75bb0fd2 1-33
+configs/pii_classifier_1.7b_base.yaml
+  s_3b8341f51ae8af::t_52dd59aa767de8 1-31
+configs/pii_classifier_8class.yaml
+  s_3b8341f51ae8af::t_5ffc12591a8569 1-34
+configs/pii_classifier_9class.yaml
+  s_3b8341f51ae8af::t_4f694675b0b615 1-37
+configs/pii_classifier_moe.yaml
+  s_3b8341f51ae8af::t_26f64b3a54cbee 1-37
+configs/pii_classifier_moe_v2.yaml
+  s_3b8341f51ae8af::t_4e6b0f37f1f3d9 1-38
+configs/pii_classifier_partial_finetune.yaml
+  s_3b8341f51ae8af::t_dfd24af9953b92 1-33
+configs/pii_classifier_qwen35.yaml
+  s_3b8341f51ae8af::t_3bc8aa9f284245 1-36
+configs/pii_classifier_qwen35_all_full.yaml
+  s_3b8341f51ae8af::t_547c921e07b8ff 1-34
+configs/pii_classifier_qwen35_bidirectional.yaml
+  s_3b8341f51ae8af::t_8c59cba784331e 1-34
+configs/pii_classifier_qwen35_bidirectional_all.yaml
+  s_3b8341f51ae8af::t_6cad253fa5ab82 1-35
+configs/pii_classifier_qwen35_bidirectional_en.yaml
+  s_3b8341f51ae8af::t_8fccbd9f0833aa 1-35
+configs/pii_classifier_qwen35_financial_frozen.yaml
+  s_3b8341f51ae8af::t_3aab181e21e938 1-37
+configs/pii_classifier_qwen35_financial_full.yaml
+  s_3b8341f51ae8af::t_962faff8455449 1-37
+configs/pii_classifier_qwen35_finzh_frozen.yaml
+  s_3b8341f51ae8af::t_a79dcc32bfffdd 1-37
+configs/pii_classifier_qwen35_finzh_full.yaml
+  s_3b8341f51ae8af::t_f150c242c17ca4 1-37
+configs/pii_classifier_qwen35_medical_frozen.yaml
+  s_3b8341f51ae8af::t_a5f78218460ddb 1-116
+configs/pii_classifier_qwen35_medical_full.yaml
+  s_3b8341f51ae8af::t_a1af62f17e672b 1-54
+configs/pii_classifier_qwen35_medzh.yaml
+  s_3b8341f51ae8af::t_c31fd8872ae4f1 1-116
+configs/pii_classifier_qwen35_medzh_frozen.yaml
+  s_3b8341f51ae8af::t_587ed7044bba2c 1-89
+configs/pii_classifier_qwen35_zh.yaml
+  s_3b8341f51ae8af::t_698a7428ebf720 1-37
+configs/pii_classifier_qwen35_zh_full.yaml
+  s_3b8341f51ae8af::t_4457ce704e54ee 1-40
+configs/probe_medzh.yaml
+  s_3b8341f51ae8af::t_55ecc91414f072 1-51
+configs/tune_financial_full_base.yaml
+  s_3b8341f51ae8af::t_98a84275de38ba 1-37
+configs/tune_financial_head_base.yaml
+  s_3b8341f51ae8af::t_0b8dded7ce0549 1-37
+docs/IMPLEMENTATION_CHANGES.md
+  s_3b8341f51ae8af::t_994d5e03f2625a 1-29
+docs/MODELS.md
+  s_3b8341f51ae8af::t_eaa32f95cf3c00 1-9
+examples/sample_financial.jsonl
+  s_3b8341f51ae8af::t_c8eda2babf5281 1
+examples/sample_openai.jsonl
+  s_3b8341f51ae8af::t_95e2ed902c37e6 1
+models.manifest.json
+  s_3b8341f51ae8af::t_40bae178afb6ca 1-37
+requirements.txt
+  s_3b8341f51ae8af::t_f4ce88d7f41c72 1-22
+scripts/audit_gretel_finance_zh.py
+  s_3b8341f51ae8af::t_90a13c7db808d8 1-293
+scripts/compute_ceiling.py
+  s_3b8341f51ae8af::t_6edaa9f1ba364a 1-251
+scripts/download_meddies.py
+  s_3b8341f51ae8af::t_f048b514192ecb 1-58
+scripts/eval_financial.sh
+  s_3b8341f51ae8af::t_aaaee9559861a6 1-48
+scripts/eval_medical.sh
+  s_3b8341f51ae8af::t_6f8869e7ea715f 1-114
+scripts/eval_openai_financial.sh
+  s_3b8341f51ae8af::t_5e967feb2fbd01 1-42
+scripts/eval_openai_privacy_filter.py
+  s_3b8341f51ae8af::t_7c605c635d7c87 1-233
+scripts/finetune_openai_privacy_filter.py
+  s_3b8341f51ae8af::t_6c8f1a81c95b45 1-286
+scripts/make_stratified_sample.py
+  s_3b8341f51ae8af::t_9ee2f0de9055f1 1-165
+scripts/prepare_financial_tuning.py
+  s_3b8341f51ae8af::t_f27a8f2adfb8ec 1-136
+scripts/prepare_financial_zh.py
+  s_3b8341f51ae8af::t_f7e623fe986c80 1-140
+scripts/prepare_meddies_zh.py
+  s_3b8341f51ae8af::t_d3102e90348687 1-286
+scripts/prepare_openpii_zh.py
+  s_3b8341f51ae8af::t_bbf4ad13299b8d 1-95
+scripts/probe_memory.py
+  s_3b8341f51ae8af::t_be1b80a30c024f 1-174
+scripts/run_financial_experiments.sh
+  s_3b8341f51ae8af::t_a69aece1ea8a2c 1-52
+scripts/test_financial_data.py
+  s_3b8341f51ae8af::t_77d737035b9d00 1-138
+scripts/test_gretel_finance_audit.py
+  s_3b8341f51ae8af::t_38602e88be246f 1-104
+scripts/test_gretel_finance_zh.py
+  s_3b8341f51ae8af::t_034c1342c54e5b 1-163
+scripts/translate_gretel_finance_zh.py
+  s_3b8341f51ae8af::t_cb8ca7d7d3be6a 1-255
+scripts/verify_pipeline.py
+  s_3b8341f51ae8af::t_a29f621fadf606 1-209
+src/__init__.py
+  s_3b8341f51ae8af::t_f20337d96d1abd 1
+src/bidirectional_gdn.py
+  s_3b8341f51ae8af::t_6e551a7e31ec46 1-121
+src/gretel_finance_zh.py
+  s_3b8341f51ae8af::t_92d4c01b0ea519 1-333
+src/moe.py
+  s_3b8341f51ae8af::t_c91c02e18d7e70 1-131
+src/monitor.py
+  s_3b8341f51ae8af::t_2e97405962b9a2 1-379
+src/pii_dataset.py
+  s_3b8341f51ae8af::t_236cc8cd272633 1-267
+src/pii_eval.py
+  s_3b8341f51ae8af::t_e7d967a9385411 1-511
+src/pii_infer.py
+  s_3b8341f51ae8af::t_91b195bab30d27 1-278
+src/pii_labels.py
+  s_3b8341f51ae8af::t_3035be5464290d 1-787
+src/pii_metrics.py
+  s_3b8341f51ae8af::t_9b3475376da655 1-151
+src/pii_model.py
+  s_3b8341f51ae8af::t_9f3e485da47dfd 1-351
+src/pii_model_qwen35.py
+  s_3b8341f51ae8af::t_87a4a857d63961 1-377
+src/pii_train.py
+  s_3b8341f51ae8af::t_48c200e8938589 1-808
+src/test_viterbi_bias.py
+  s_3b8341f51ae8af::t_035d1ccb800c0e 1-161
+src/tune.py
+  s_3b8341f51ae8af::t_5ab4ec1a244f2d 1-316
+src/tune_viterbi.py
+  s_3b8341f51ae8af::t_51a072a10916c6 1-299
+src/verify_deltanet_mask.py
+  s_3b8341f51ae8af::t_e2b5f6f555220e 1-128
+src/viterbi.py
+  s_3b8341f51ae8af::t_b6904fd60afbd1 1-441
+tests/test_accumulation.py
+  s_3b8341f51ae8af::t_7c1edd102705d1 1-17
+tests/test_pii_labels.py
+  s_3b8341f51ae8af::t_fe7f7311e412c9 1-98
+tests/test_viterbi.py
+  s_3b8341f51ae8af::t_8d400964503a92 1-31
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "b3c09096534e19700906a44a01be30c7a4f87c52",
+  "prompts": {},
+  "sessions": {
+    "s_3b8341f51ae8af": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "e16570e8-6dbe-473c-99ce-105d6805724e",
+        "model": "codefuse_official_channel/Kimi-K3.1-Pro:glink_domestic"
+      },
+      "human_author": "望凌 <wangling@Ant-Group-Laptop.local>"
+    }
+  }
+}
