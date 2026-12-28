@@ -58,8 +58,8 @@ OpenAI 冻结实验使用 batch 4，全量实验使用 batch 1 与梯度累积�
 
 ## 4. 模型选择与复现
 
-- 只处理医疗文本：`outputs/runs/medical_full/checkpoints/final`
-- 医疗与通用混合流量：`outputs/runs/medzh_full/checkpoints/final`
+- 只处理医疗文本：[`qwen-pii-medical-full`](https://huggingface.co/YitianCYT/qwen-pii-medical-full)
+- 医疗与通用混合流量：[`qwen-pii-medzh-full`](https://huggingface.co/YitianCYT/qwen-pii-medzh-full)
 
 ```bash
 # 数据准备

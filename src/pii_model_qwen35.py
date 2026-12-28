@@ -6,11 +6,11 @@ Qwen3.5-2B 架构特点：
 - 24 层 Transformer
 - 混合架构：6 × (3 × Gated DeltaNet + 1 × Gated Attention)
 - Gated DeltaNet（linear_attention）：自回归，难以改成双向
-- Gated Attention（full_attention）：可以改成 Banded 双向
+- Gated Attention（full_attention）：可以改成带 Banded 加性偏置的双向注意力
 
 改造方案：
 1. 保持 Gated DeltaNet 层自回归（索引：0-2, 4-6, 8-10, 12-14, 16-18, 20-22）
-2. 把 Gated Attention 层改成 Banded 双向（索引：3, 7, 11, 15, 19, 23）
+2. 把 Gated Attention 层改成带 Banded 加性偏置的双向注意力（索引：3, 7, 11, 15, 19, 23）
 3. 添加分类头（hidden_size → num_labels）
 
 用法:
@@ -37,7 +37,7 @@ class Qwen35PIIModel(nn.Module):
 
     结构：
         输入文本 → Token Embedding → 24 层 Transformer
-        （Gated DeltaNet 保持自回归，Gated Attention 改成 Banded 双向）
+        （Gated DeltaNet 保持自回归，Gated Attention 改成带 Banded 加性偏置的双向注意力）
         → 分类头
     """
 
@@ -157,17 +157,19 @@ class Qwen35PIIModel(nn.Module):
         print(f"[model] Gated DeltaNet 层索引: {self.gated_deltanet_indices}")
 
     def _build_banded_mask(self, attention_mask, window_size: int = 128):
-        """构建 Banded Attention 掩码（局部双向注意力）。
+        """构建全序列双向注意力的 Banded 加性偏置矩阵。
 
-        仿 OpenAI Privacy Filter：每个 token 只能看到前后 window_size 个 token。
-        有效窗口 = 2 * window_size + 1（如 window_size=128 → 有效窗口 257）。
+        Transformers 会将自定义 4D mask 原样传给 Qwen3.5 的注意力实现，
+        后者把它加到 attention logits 上。因此这里的 0 不表示屏蔽：
+        距当前位置不超过 window_size 的位置获得 +1 偏置，其他位置偏置为 0，
+        但带外 token 仍参与注意力计算。window_size 控制偏置范围，不是可见窗口。
 
         Args:
             attention_mask: [batch, seq_len]，1=有效 token，0=padding
-            window_size: 局部窗口大小（默认 128）
+            window_size: 当前位置前后各自的偏置范围（默认 128）
 
         Returns:
-            banded_mask: [batch, 1, seq_len, seq_len]，1=可见，0=不可见
+            banded_mask: [batch, 1, seq_len, seq_len]，带内加性偏置为 1，带外为 0
         """
         batch_size, seq_len = attention_mask.shape
         device = attention_mask.device
@@ -197,13 +199,13 @@ class Qwen35PIIModel(nn.Module):
         """
         batch_size, seq_len = input_ids.shape
 
-        # 构造 Banded Attention 掩码
+        # 构造 Banded Attention 加性偏置矩阵
         if attention_mask is None:
             attention_mask = torch.ones(batch_size, seq_len, device=input_ids.device, dtype=torch.long)
 
         banded_mask = self._build_banded_mask(attention_mask, window_size=self.banded_window_size)
 
-        # 前向 backbone（传入 Banded 掩码）
+        # 前向 backbone（传入 Banded 加性偏置）
         outputs = self.backbone(
             input_ids=input_ids,
             attention_mask=banded_mask,

@@ -36,6 +36,8 @@ Qwen 先按金融原生 117 个 BIOES 标签解码，再投影到 OpenAI 8 类�
 
 金融源数据为 Gretel Financial PII 英文合成样本，经 Qwen2.5-14B-Instruct 翻译为中文，并由程序恢复文本与字符 offset。
 
+最终清洗版数据已发布为 [`YitianCYT/qwen-pii-financial-zh`](https://huggingface.co/datasets/YitianCYT/qwen-pii-financial-zh)，提供 `financial`、`financial_mixed` 和 `general_validation` 三种加载配置。数据格式、标签映射、来源许可和划分说明见该仓库的 Dataset Card。
+
 | 文件 | 文档数 | span 数 | 用途 |
 |---|---:|---:|---|
 | `train_financial.jsonl` | 10,488 | 61,261 | 纯金融训练集 |
@@ -62,8 +64,8 @@ Qwen 先按金融原生 117 个 BIOES 标签解码，再投影到 OpenAI 8 类�
 
 ## 4. 模型选择与复现
 
-- 只处理金融文本：`outputs/runs/financial_full/checkpoints/final`
-- 金融与通用混合流量：`outputs/runs/finzh_full/checkpoints/final`
+- 只处理金融文本：[`qwen-pii-financial-full`](https://huggingface.co/YitianCYT/qwen-pii-financial-full)
+- 金融与通用混合流量：[`qwen-pii-finzh-full`](https://huggingface.co/YitianCYT/qwen-pii-finzh-full)
 
 ```bash
 # 数据准备与独立 validation/test 划分

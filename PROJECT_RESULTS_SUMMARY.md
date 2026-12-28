@@ -13,7 +13,7 @@
 | openpii 中文 | 冻结 backbone | 0.9880 | 0.9370 | 0.9708 | `val_zh` 5,011 |
 | **openpii 中文** | **全量微调** | **0.9987** | **0.9754** | **0.9877** | `val_zh` 5,011 |
 
-全量微调在六语言和中文数据上均提高精确 Span F1。中文全量模型是当前通用场景推荐模型。
+全量微调在六语言和中文数据上均提高精确 Span F1。推荐模型为 [`qwen-pii-zh-full`](https://huggingface.co/YitianCYT/qwen-pii-zh-full)（通用中文）和 [`qwen-pii-300k-full`](https://huggingface.co/YitianCYT/qwen-pii-300k-full)（300k 六语言）。
 
 ### 1.2 OpenAI 同数据对照
 

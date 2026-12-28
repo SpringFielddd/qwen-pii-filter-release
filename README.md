@@ -14,7 +14,7 @@ Qwen PII Filter 将 Qwen3.5-2B-Base 改造成双向 token 分类器，以字符�
 
 原模型是自回归 Decoder，本项目保留其预训练 backbone，并做以下改造：
 
-1. **混合 backbone**：保留 18 层 Gated DeltaNet 的自回归计算；将 6 层 Gated Attention 改为 Banded 双向注意力，使 token 能同时利用左右上下文。默认窗口为 128，有效上下文窗口为 257 个 token。
+1. **混合 backbone**：保留 18 层 Gated DeltaNet 的自回归计算；将 6 层 Gated Attention 改为带 Banded 加性偏置的双向注意力。每个 token 在当前输入序列内都能利用左右两侧的上下文；以当前位置为中心，前后各 128 个 token 及自身获得 `+1` 偏置，其他位置偏置为 `0` 但仍参与注意力计算。
 2. **替换输出头**：不再使用 LM head 预测下一个 token，改为 `Linear(hidden_size, num_labels)`，对每个 token 分类。通用和医疗使用 37 个标签，金融使用 117 个标签。
 3. **字符 span 转 BIOES**：通过 tokenizer 的 `offset_mapping` 将字符级 PII span 对齐到 token，生成 `B/I/E/S/O` 标签；特殊 token 和 padding 使用 `-100`，不参与损失。
 4. **约束解码**：推理时对 token logits 执行带 BIOES 转移约束的 Viterbi，再按 token offset 合并回字符级 PII span。
@@ -23,7 +23,7 @@ Qwen PII Filter 将 Qwen3.5-2B-Base 改造成双向 token 分类器，以字符�
 输入文本
   → Qwen3.5-2B-Base 混合 backbone
      ├─ 18 × Gated DeltaNet：保持自回归
-     └─ 6 × Gated Attention：改为 Banded 双向注意力
+     └─ 6 × Gated Attention：全序列双向注意力 + Banded 加性偏置
   → Token 分类头 Linear(2048, 37 或 117)
   → BIOES 标签
   → 约束 Viterbi
@@ -47,6 +47,42 @@ Qwen PII Filter 将 Qwen3.5-2B-Base 改造成双向 token 分类器，以字符�
 - [通用实验](PROJECT_RESULTS_SUMMARY.md)
 - [医疗实验](MEDICAL_PII_RESULTS.md)
 - [金融实验](FINANCIAL_PII_RESULTS.md)
+
+## Hugging Face 数据与模型
+
+### 数据集
+
+中文金融最终清洗版：[`YitianCYT/qwen-pii-financial-zh`](https://huggingface.co/datasets/YitianCYT/qwen-pii-financial-zh)
+
+| 配置 | 内容 |
+|---|---|
+| `financial` | 纯金融 train 10,488 / validation 616 / test 593，金融原生 29 类字符级 span |
+| `financial_mixed` | 金融 + 通用 train 30,155 / validation 5,627 / test 593 |
+| `general_validation` | 通用辅助验证集 5,011 篇 |
+
+### Qwen3.5-2B-Base 模型（12 个）
+
+| 场景与训练数据 | 全量微调 | 冻结 backbone，只训分类头 |
+|---|---|---|
+| 300k 六语言 | [`qwen-pii-300k-full`](https://huggingface.co/YitianCYT/qwen-pii-300k-full) | [`qwen-pii-300k-frozen`](https://huggingface.co/YitianCYT/qwen-pii-300k-frozen) |
+| openpii 中文 | [`qwen-pii-zh-full`](https://huggingface.co/YitianCYT/qwen-pii-zh-full) | [`qwen-pii-zh-frozen`](https://huggingface.co/YitianCYT/qwen-pii-zh-frozen) |
+| 纯医疗 | [`qwen-pii-medical-full`](https://huggingface.co/YitianCYT/qwen-pii-medical-full) | [`qwen-pii-medical-frozen`](https://huggingface.co/YitianCYT/qwen-pii-medical-frozen) |
+| 医疗 + 通用 | [`qwen-pii-medzh-full`](https://huggingface.co/YitianCYT/qwen-pii-medzh-full) | [`qwen-pii-medzh-frozen`](https://huggingface.co/YitianCYT/qwen-pii-medzh-frozen) |
+| 纯金融 | [`qwen-pii-financial-full`](https://huggingface.co/YitianCYT/qwen-pii-financial-full) | [`qwen-pii-financial-frozen`](https://huggingface.co/YitianCYT/qwen-pii-financial-frozen) |
+| 金融 + 通用 | [`qwen-pii-finzh-full`](https://huggingface.co/YitianCYT/qwen-pii-finzh-full) | [`qwen-pii-finzh-frozen`](https://huggingface.co/YitianCYT/qwen-pii-finzh-frozen) |
+
+### OpenAI Privacy Filter 对照模型（12 个）
+
+| 场景与训练数据 | 全量微调 | 只训分类头 |
+|---|---|---|
+| 300k 六语言 | [`openai-pii-300k-full`](https://huggingface.co/YitianCYT/openai-pii-300k-full) | [`openai-pii-300k-head`](https://huggingface.co/YitianCYT/openai-pii-300k-head) |
+| openpii 中文 | [`openai-pii-zh-full`](https://huggingface.co/YitianCYT/openai-pii-zh-full) | [`openai-pii-zh-head`](https://huggingface.co/YitianCYT/openai-pii-zh-head) |
+| 纯医疗 | [`openai-pii-medical-full`](https://huggingface.co/YitianCYT/openai-pii-medical-full) | [`openai-pii-medical-head`](https://huggingface.co/YitianCYT/openai-pii-medical-head) |
+| 医疗 + 通用 | [`openai-pii-medzh-full`](https://huggingface.co/YitianCYT/openai-pii-medzh-full) | [`openai-pii-medzh-head`](https://huggingface.co/YitianCYT/openai-pii-medzh-head) |
+| 纯金融 | [`openai-pii-financial-full`](https://huggingface.co/YitianCYT/openai-pii-financial-full) | [`openai-pii-financial-frozen`](https://huggingface.co/YitianCYT/openai-pii-financial-frozen) |
+| 金融 + 通用 | [`openai-pii-finzh-full`](https://huggingface.co/YitianCYT/openai-pii-finzh-full) | [`openai-pii-finzh-frozen`](https://huggingface.co/YitianCYT/openai-pii-finzh-frozen) |
+
+OpenAI 通用与医疗的冻结版本使用 `head` 后缀，金融使用 `frozen` 后缀，均表示只训练分类头。各模型仓库的 Model Card 记录 backbone、训练方式、`max_length`、Viterbi 配置和最终指标；冻结 Qwen 模型还需按 Model Card 准备对应 backbone。
 
 ## 安装
 
