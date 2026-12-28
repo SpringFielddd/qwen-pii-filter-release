@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Training and evaluation artifacts
+outputs/
+logs/
+*.log
+*.tfevents.*
+
+# Model weights and optimizer state
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Data and archives (only explicitly added examples belong in Git)
+data/
+*.jsonl
+*.parquet
+*.tgz
+*.tar
+*.tar.gz
+*.zip
+!examples/*.jsonl
+
+# Local/private material
+.env
+.env.*
+!.env.example
+.notes/
+*.pdf
+.DS_Store
+._*
+.idea/
+.vscode/

@@ -1,0 +1,1 @@
+{"id": "example_financial_0", "source": "synthetic", "language": "zh", "source_text": "客户张三的联系电话是13800138000。", "privacy_mask": [{"label": "name", "start": 2, "end": 4, "value": "张三"}, {"label": "phone_number", "start": 10, "end": 21, "value": "13800138000"}]}

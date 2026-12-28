@@ -1,0 +1,18 @@
+# PII 隐私检测模型依赖
+# 注意：torch 请按 CUDA 版本单独安装
+#   pip install torch --index-url https://download.pytorch.org/whl/cu121
+
+# 核心依赖
+torch>=2.1.0
+transformers>=5.20.0          # Qwen3.5 需要 5.20.0+
+datasets>=4.0.0               # 加载 ai4privacy 数据集
+pyarrow>=14.0.0               # 读取 Meddies parquet 分片
+pyyaml>=6.0                   # 配置文件解析
+numpy>=1.24.0                 # 数值计算
+
+# 模型相关
+safetensors>=0.4.0            # 模型权重格式
+sentencepiece>=0.2.0          # Qwen tokenizer
+
+# 训练监控
+tensorboard>=2.14.0           # 训练监控（替代 W&B）

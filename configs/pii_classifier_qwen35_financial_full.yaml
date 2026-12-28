@@ -1,0 +1,36 @@
+model_name: Qwen/Qwen3.5-2B-Base
+freeze_backbone: false
+load_dtype: fp32
+gradient_checkpointing: true
+banded_window_size: 128
+label_scheme: financial
+merge_address: false
+merge_adjacent: false
+data_dir: data
+data_prefix: financial
+max_length: 1024
+eval_files:
+- name: financial
+  path: data/val_financial.jsonl
+  primary: true
+- name: general
+  path: data/val_financial_general.jsonl
+  primary: false
+output_dir: outputs/pii_classifier_qwen35_financial_full
+num_epochs: 1
+batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-05
+weight_decay: 0.01
+warmup_ratio: 0.1
+max_grad_norm: 1.0
+length_grouped_batching: true
+length_grouped_mega_mult: 50
+eval_span_f1: true
+span_f1_samples: 300
+select_best_by: val_loss
+seed: 42
+num_workers: 2
+log_every: 10
+save_every: 100000
+run_name: financial_full

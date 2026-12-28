@@ -1,0 +1,1 @@
+{"id": "example_openai_0", "source": "synthetic", "language": "zh", "source_text": "请联系张三，电话13800138000。", "privacy_mask": [{"label": "PRIVATE_PERSON", "start": 3, "end": 5, "value": "张三"}, {"label": "PRIVATE_PHONE", "start": 8, "end": 19, "value": "13800138000"}]}
