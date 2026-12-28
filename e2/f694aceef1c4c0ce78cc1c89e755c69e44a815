@@ -1,0 +1,32 @@
+README.md
+  s_3b8341f51ae8af::t_1c7ea6fe55738e 26
+  s_3b8341f51ae8af::t_a40ab4fa02bbb5 51-86
+  s_3b8341f51ae8af::t_6ff392f97e5ee6 17
+FINANCIAL_PII_RESULTS.md
+  s_3b8341f51ae8af::t_e4fd0e4dc4ceb1 67-68
+  s_3b8341f51ae8af::t_17b04ad90ae7bc 39-40
+src/pii_model_qwen35.py
+  s_3b8341f51ae8af::t_9315e181b917db 202,208
+  s_3b8341f51ae8af::t_c157ef8f28d346 160,162-165,169,172
+  s_3b8341f51ae8af::t_95cbd8036d5716 9,13,40
+MEDICAL_PII_RESULTS.md
+  s_3b8341f51ae8af::t_db10be7c094667 61-62
+PROJECT_RESULTS_SUMMARY.md
+  s_3b8341f51ae8af::t_fb81a01c6f1c3b 16
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "e2f694aceef1c4c0ce78cc1c89e755c69e44a815",
+  "prompts": {},
+  "sessions": {
+    "s_3b8341f51ae8af": {
+      "agent_id": {
+        "tool": "codefuse",
+        "id": "e16570e8-6dbe-473c-99ce-105d6805724e",
+        "model": "codefuse_official_channel/Kimi-K3.1-Pro:glink_domestic"
+      },
+      "human_author": null
+    }
+  }
+}
